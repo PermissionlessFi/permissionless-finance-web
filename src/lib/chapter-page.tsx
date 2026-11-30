@@ -11,7 +11,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { RelatedChapters } from "@/components/RelatedChapters";
 import { CiteChapter } from "@/components/CiteChapter";
 import { getChapterContent, getChapterDescription, getContentDate, extractHeadings } from "@/lib/chapters";
-import { getChapterMeta, ALL_CHAPTERS } from "@/lib/toc";
+import { getChapterMeta } from "@/lib/toc";
 import { SEO_TITLES, chapterPath, chapterHref, resolveChapterParam } from "@/lib/keywords";
 import { chapterKeywords } from "@/lib/chapter-keywords";
 import { chapterMetaDescription } from "@/lib/meta-descriptions";
@@ -174,13 +174,4 @@ export default async function ChapterPage({ params }: PageProps) {
       <ChapterNav lang={lang} chapterNum={num} />
     </LayoutShell>
   );
-}
-
-export function generateStaticParams() {
-  const params: { lang: string; chapter: string }[] = [];
-  for (const ch of ALL_CHAPTERS) {
-    params.push({ lang: "zh", chapter: chapterPath(ch.num) });
-    params.push({ lang: "en", chapter: chapterPath(ch.num) });
-  }
-  return params;
 }

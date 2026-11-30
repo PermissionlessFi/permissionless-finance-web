@@ -4,10 +4,6 @@ import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_META_DESCRIPTION_EN, AUTHOR
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-// Self-hosted (bundled) KaTeX CSS — must come before globals so our
-// overrides win, and so math still renders when a CDN is blocked.
-import "katex/dist/katex.min.css";
-import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,7 +34,7 @@ const notoSerifSC = Noto_Serif_SC({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME.en} — Perpetual Futures Microstructure`,
@@ -89,14 +85,22 @@ export const metadata: Metadata = {
 // maps `data-theme` -> the CSS variables that drive every themed surface.
 const themeInitScript = `(function(){try{var t=localStorage.getItem("book-theme");if(t!=="dark"&&t!=="parchment")t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
 
-export default function RootLayout({
+/**
+ * Shared document shell for the two root layouts. `lang` is chosen by the
+ * layout, not the request: English routes live under `(en)` and Chinese
+ * routes under `(zh)`. Reading the path from headers() here would opt every
+ * page out of static rendering.
+ */
+export function RootDocument({
+  lang,
   children,
 }: {
+  lang: "en" | "zh-Hans";
   children: React.ReactNode;
 }) {
   return (
     <html
-      lang="en"
+      lang={lang}
       suppressHydrationWarning
       className={`${inter.variable} ${sourceSerif.variable} ${spectral.variable} ${notoSerifSC.variable}`}
     >

@@ -3,7 +3,7 @@ import { Lang } from "./types";
 
 /**
  * Hubs that already have a path locale: English at `/${hub}`, Chinese at
- * `/zh/${hub}`. This list is the route tree (src/app/<hub> and src/app/zh/<hub>),
+ * `/zh/${hub}`. This list is the route tree (`(en)/<hub>` and `(zh)/zh/<hub>`),
  * which is the same set as `HubName` in hub-pages.ts.
  * Lab simulators (`/labs/<slug>`) are not in this set — they have one canonical URL.
  */
