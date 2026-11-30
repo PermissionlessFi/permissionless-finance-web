@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { COMMUNITY_LINKS } from "@/lib/external";
 import { TopNav } from "./TopNav";
 import { LogoLockup } from "./BrandLogo";
@@ -16,11 +17,6 @@ import { Lang } from "@/lib/types";
  */
 export function CommunityView() {
   const [lang, setLang] = useState<Lang>("en");
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "zh" || q === "en") setLang(q);
-  }, []);
-
   const zh = lang === "zh";
 
   const channels: {
@@ -181,13 +177,13 @@ export function CommunityView() {
                   : "Share it, fix errata, translate it, sponsor it — every way to help lives on the Support page."}
               </p>
             </div>
-            <a
-              href={`/support?lang=${lang}`}
+            <Link
+              href="/support"
               className="shrink-0 inline-block text-center text-sm px-5 py-2.5 rounded-md transition-opacity hover:opacity-90 whitespace-nowrap"
               style={{ fontFamily: "var(--font-heading)", backgroundColor: "var(--theme-button-bg)", color: "var(--theme-button-text)" }}
             >
               {zh ? "支持我们 →" : "Support the book →"}
-            </a>
+            </Link>
           </section>
         </div>
       </main>

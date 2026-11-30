@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { COMMUNITY_LINKS } from "@/lib/external";
 import { chapterHref } from "@/lib/keywords";
 import { TopNav } from "./TopNav";
@@ -15,11 +16,6 @@ import { Lang } from "@/lib/types";
  */
 export function SupportView() {
   const [lang, setLang] = useState<Lang>("en");
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "zh" || q === "en") setLang(q);
-  }, []);
-
   const zh = lang === "zh";
 
   const ways: { icon: ReactNode; title: string; desc: string; cta: string; href: string; external?: boolean }[] = [
@@ -176,9 +172,9 @@ export function SupportView() {
             style={{ fontFamily: "var(--font-serif)", color: "var(--theme-text-secondary)" }}
           >
             {zh ? "想在新章节、新译本发布时收到通知?" : "Want a note when new chapters and translations ship? "}
-            <a href={`/community?lang=${lang}`} className="underline" style={{ color: "var(--theme-heading)" }}>
+            <Link href="/community" className="underline" style={{ color: "var(--theme-heading)" }}>
               {zh ? "到社区订阅邮件更新" : "subscribe on the community page"}
-            </a>
+            </Link>
             {zh ? "。" : "."}
           </p>
 

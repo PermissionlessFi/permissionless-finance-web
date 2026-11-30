@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { OPEN_PROBLEMS } from "@/lib/problems";
 import { getChapterMeta } from "@/lib/toc";
@@ -16,11 +16,6 @@ import { Lang } from "@/lib/types";
  */
 export function ProblemsView() {
   const [lang, setLang] = useState<Lang>("en");
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "zh" || q === "en") setLang(q);
-  }, []);
-
   const zh = lang === "zh";
 
   return (

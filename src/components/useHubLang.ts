@@ -8,7 +8,8 @@ import { Lang } from "@/lib/types";
  * Language state for hub pages that now have path-based locales (/faq vs
  * /zh/faq). `initialLang` is set by the server page so the first HTML paint
  * is already in the right language (query-string toggles were client-only).
- * Old `?lang=zh` links are replaced with the canonical path, hash preserved.
+ * `?lang=` is an HTTP 308 in src/proxy.ts. This effect only runs if a `lang`
+ * key is still on the URL after that, and then replaces it in place (hash kept).
  */
 export function useHubLang(initialLang: Lang, enPath: string, zhPath: string) {
   const router = useRouter();

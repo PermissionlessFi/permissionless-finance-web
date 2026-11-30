@@ -7,6 +7,9 @@ const NODE_BUILTINS = [
 ];
 
 const nextConfig: NextConfig = {
+  // The proxy owns trailing-slash redirects so `?lang=` and a slash collapse
+  // into one 308. Without this, Next 308s the slash first and keeps `lang`.
+  skipTrailingSlashRedirect: true,
   serverExternalPackages: ["pptxgenjs"],
   images: {
     unoptimized: true,

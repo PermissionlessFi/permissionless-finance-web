@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Lab } from "@/lib/labs";
 import { getChapterMeta } from "@/lib/toc";
 import { chapterHref } from "@/lib/keywords";
+import { hubHref } from "@/lib/hub-pages";
 import { TopNav } from "../TopNav";
 import { LogoLockup } from "../BrandLogo";
 import { Lang } from "@/lib/types";
@@ -20,8 +21,9 @@ import { Button } from "../ui/button";
  * The simulator itself renders as children.
  */
 
-/** Read initial params from the URL once; push updates back debounced so a
- *  copied URL reproduces the exact state (share mechanism #3). */
+/** Read simulator params from the URL once and write them back, so a copied
+ *  link reproduces the setup. Language stays in component state: `lang` is
+ *  never written into the URL (the public lab URL is the canonical path). */
 export function useLabParams<T extends Record<string, string | number>>(
   defaults: T
 ): [T, (patch: Partial<T>) => void, Lang, (l: Lang) => void] {
@@ -49,8 +51,10 @@ export function useLabParams<T extends Record<string, string | number>>(
       setParams((prev) => {
         const next = { ...prev, ...patch };
         const q = new URLSearchParams(window.location.search);
+        q.delete("lang");
         for (const [k, v] of Object.entries(next)) q.set(k, String(v));
-        history.replaceState(null, "", `${window.location.pathname}?${q}`);
+        const s = q.toString();
+        history.replaceState(null, "", s ? `${window.location.pathname}?${s}` : window.location.pathname);
         return next;
       });
     },
@@ -60,8 +64,10 @@ export function useLabParams<T extends Record<string, string | number>>(
   const changeLang = useCallback((l: Lang) => {
     setLang(l);
     const q = new URLSearchParams(window.location.search);
-    q.set("lang", l);
-    history.replaceState(null, "", `${window.location.pathname}?${q}`);
+    if (!q.has("lang")) return;
+    q.delete("lang");
+    const s = q.toString();
+    history.replaceState(null, "", s ? `${window.location.pathname}?${s}` : window.location.pathname);
   }, []);
 
   return [params, update, lang, changeLang];
@@ -119,7 +125,7 @@ export function LabShell({
       <main className="flex-1 px-4 sm:px-6 pb-20" style={{ color: "var(--theme-text)" }}>
         <div className="max-w-6xl mx-auto">
           <Link
-            href={`/labs?lang=${lang}`}
+            href={hubHref(lang, "labs")}
             className="text-sm hover:opacity-70 transition-opacity"
             style={{ fontFamily: "var(--font-heading)", color: "var(--theme-text-muted)" }}
           >

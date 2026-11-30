@@ -53,7 +53,7 @@ export function LabsView({ initialLang = "en" }: { initialLang?: Lang }) {
           </h2>
           <div className="space-y-5 mb-14">
             {games.map((lab) => (
-              <Link key={lab.slug} href={`/labs/${lab.slug}?lang=${lang}`}
+              <Link key={lab.slug} href={`/labs/${lab.slug}`}
                 className="block rounded-lg border p-6 hover:opacity-90 transition-opacity"
                 style={{ borderColor: lab.color, backgroundColor: "#0d1526", color: "#e2e8f0" }}>
                 <div className="flex items-baseline justify-between gap-4 mb-1">
@@ -87,7 +87,7 @@ export function LabsView({ initialLang = "en" }: { initialLang?: Lang }) {
             {simulators.map((lab) => (
               <Link
                 key={lab.slug}
-                href={`/labs/${lab.slug}?lang=${lang}`}
+                href={`/labs/${lab.slug}`}
                 className="flex flex-col sm:flex-row gap-5 rounded-lg border p-6 hover:opacity-85 transition-opacity"
                 style={{ borderColor: "var(--theme-border)", backgroundColor: "var(--theme-card-bg)" }}
               >

@@ -13,8 +13,8 @@ import { useHubLang } from "./useHubLang";
 /**
  * Glossary reading view (/glossary and /zh/glossary). Shows ONE language at a
  * time, never both. `initialLang` comes from the route so the first HTML paint
- * is already in the right language. Old `?lang=zh` deep-links from chapter
- * "Key terms" are replaced with /zh/glossary, hash preserved. The DefinedTermSet
+ * is already in the right language. A `?lang=` deep link is an HTTP 308 to
+ * /glossary or /zh/glossary before this view renders. The DefinedTermSet
  * JSON-LD lives in the server page.
  */
 export function GlossaryView({ initialLang = "en" }: { initialLang?: Lang }) {

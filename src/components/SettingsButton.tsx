@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme, THEMES, ThemeId } from "@/lib/theme";
+import { alternateLangHref } from "@/lib/lang-url";
 import { Lang } from "@/lib/types";
 
 /**
@@ -17,6 +20,8 @@ export function SettingsButton({
   onLangChange: (l: Lang) => void;
 }) {
   const { theme, themeId, setThemeId } = useTheme();
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -72,20 +77,45 @@ export function SettingsButton({
           <div className="flex gap-2 mb-4">
             {(["en", "zh"] as Lang[]).map((l) => {
               const active = lang === l;
+              const href = alternateLangHref(pathname, l);
+              const style = {
+                fontFamily: "var(--font-heading)",
+                backgroundColor: active ? theme.bgSecondary : "transparent",
+                color: active ? theme.text : theme.textMuted,
+                border: `1px solid ${active ? theme.border : "transparent"}`,
+                fontWeight: active ? 600 : 400,
+                textDecoration: "none",
+              } as const;
+              const className = "flex-1 px-3 py-1.5 rounded-md text-sm text-center transition-colors";
+              const label = l === "en" ? "English" : "中文";
+              // Path-locale pages (chapters and /zh hubs) get a real anchor to the
+              // clean alternate. Pages with one public URL keep the client toggle.
+              if (href && href !== pathname) {
+                return (
+                  <Link
+                    key={l}
+                    href={href}
+                    className={className}
+                    style={style}
+                    onClick={(e) => {
+                      const hash = window.location.hash;
+                      if (!hash) return;
+                      e.preventDefault();
+                      router.push(`${href}${hash}`);
+                    }}
+                  >
+                    {label}
+                  </Link>
+                );
+              }
               return (
                 <button
                   key={l}
                   onClick={() => onLangChange(l)}
-                  className="flex-1 px-3 py-1.5 rounded-md text-sm transition-colors"
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    backgroundColor: active ? theme.bgSecondary : "transparent",
-                    color: active ? theme.text : theme.textMuted,
-                    border: `1px solid ${active ? theme.border : "transparent"}`,
-                    fontWeight: active ? 600 : 400,
-                  }}
+                  className={className}
+                  style={style}
                 >
-                  {l === "en" ? "English" : "中文"}
+                  {label}
                 </button>
               );
             })}
