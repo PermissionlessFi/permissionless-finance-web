@@ -46,15 +46,15 @@ export const PILLARS: Pillar[] = [
   {
     key: "community", zh: "社群", en: "Community", color: "#2f8f6f",
     items: [
-      { key: "join",    zh: "加入社区", en: "Join the community", descZh: "X · GitHub · 邮件订阅",       descEn: "X · GitHub · newsletter",              group: "other", href: (l) => `/community?lang=${l}` },
-      { key: "support", zh: "支持我们", en: "Support the book",   descZh: "分享 · 共建 · 翻译 · 赞助",   descEn: "Share, contribute, translate, sponsor", group: "other", href: (l) => `/support?lang=${l}` },
+      { key: "join",    zh: "加入社区", en: "Join the community", descZh: "X · GitHub · 邮件订阅",       descEn: "X · GitHub · newsletter",              group: "other", href: () => "/community" },
+      { key: "support", zh: "支持我们", en: "Support the book",   descZh: "分享 · 共建 · 翻译 · 赞助",   descEn: "Share, contribute, translate, sponsor", group: "other", href: () => "/support" },
     ],
   },
   {
     key: "research", zh: "研究", en: "Research", color: "#3f6cb3",
     items: [
       { key: "glossary", zh: "术语表",     en: "Glossary",       descZh: "核心术语的定义",               descEn: "Definitions of the core terms",             href: (l) => hubHref(l, "glossary") },
-      { key: "problems", zh: "开放问题",   en: "Open problems",  descZh: "每一篇留下的未解问题",         descEn: "The open questions each part ends on",       group: "other", href: (l) => `/problems?lang=${l}` },
+      { key: "problems", zh: "开放问题",   en: "Open problems",  descZh: "每一篇留下的未解问题",         descEn: "The open questions each part ends on",       group: "other", href: () => "/problems" },
     ],
   },
   {

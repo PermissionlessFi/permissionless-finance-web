@@ -54,7 +54,6 @@ export function ExecutionDuel() {
     const q = new URLSearchParams();
     q.set("plan", encodePlan(plan));
     q.set("cb", String(Math.round(result.totalBps * 10)));
-    q.set("lang", lang);
     return `https://permissionless.fi/labs/execution-duel?${q}`;
   };
   const [copied, setCopied] = useState(false);
