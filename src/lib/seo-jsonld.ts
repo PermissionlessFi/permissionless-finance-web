@@ -1,4 +1,5 @@
-import { SITE_URL, SITE_NAME, BOOK_TITLE, AUTHOR_NAME, AUTHOR_DESCRIPTION, AUTHOR_SAMEAS, AUTHOR_KNOWS_ABOUT, AUTHOR_DISAMBIGUATION, AUTHOR_X_HANDLE, ORG_SAMEAS, LICENSE_URL, SITE_DESCRIPTION } from "./site";
+import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME, BOOK_TITLE, AUTHOR_NAME, AUTHOR_DESCRIPTION, AUTHOR_SAMEAS, AUTHOR_KNOWS_ABOUT, AUTHOR_DISAMBIGUATION, AUTHOR_X_HANDLE, SITE_X_HANDLE, ORG_SAMEAS, LICENSE_URL, SITE_DESCRIPTION, SITE_META_DESCRIPTION } from "./site";
 import { ALL_CHAPTERS, getChapterMeta } from "./toc";
 import { chapterHref } from "./keywords";
 import { FLAGSHIP_KEYWORDS, chapterKeywords, keywordThings } from "./chapter-keywords";
@@ -154,32 +155,93 @@ export function chapterJsonLd(opts: {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-/** JSON-LD for the homepage: WebSite + Author + the Book with the flagship
- *  keyword entities in BOTH languages (this is the primary place the site is
- *  associated with "market microstructure", "perpetual futures", etc.). */
-export function homeJsonLd() {
+const HOME_TITLE: Record<Lang, string> = {
+  en: `${SITE_NAME.en} — Perpetual Futures Microstructure`,
+  zh: `${SITE_NAME.zh} — 永续合约市场微观结构`,
+};
+
+const HOME_LANGUAGES = {
+  "zh-Hans": "/zh",
+  en: "/",
+  "x-default": "/",
+} as const;
+
+/** Per-locale title, snippet-length description, hreflang, and og:locale for `/` and `/zh`. */
+export function homeMetadata(lang: Lang): Metadata {
+  const title = HOME_TITLE[lang];
+  const description = SITE_META_DESCRIPTION[lang];
+  const path = lang === "zh" ? "/zh" : "/";
+  return {
+    title,
+    description,
+    keywords:
+      lang === "zh"
+        ? ["无需许可的金融", "永续合约", "市场微观结构", "资金费率", "清算级联", "加密衍生品", "开放获取"]
+        : [
+            "perpetual futures microstructure", "market microstructure", "perpetual futures",
+            "funding rate", "liquidation cascade", "crypto derivatives", "DeFi",
+            "on-chain finance", "digital assets", "永续合约", "市场微观结构", "资金费率",
+          ],
+    alternates: { canonical: path, languages: HOME_LANGUAGES },
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: SITE_NAME[lang],
+      title,
+      description,
+      locale: lang === "zh" ? "zh_CN" : "en_US",
+      alternateLocale: lang === "zh" ? "en_US" : "zh_CN",
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: SITE_X_HANDLE,
+      creator: AUTHOR_X_HANDLE,
+      title,
+      description,
+    },
+  };
+}
+
+/** JSON-LD for the homepage: WebSite + WebPage + Author + the Book with the
+ *  flagship keyword entities in BOTH languages (this is the primary place the
+ *  site is associated with "market microstructure", "perpetual futures", etc.).
+ *  `lang` selects the page URL, description, and chapter names in hasPart. */
+export function homeJsonLd(lang: Lang = "en") {
+  const pageUrl = lang === "zh" ? `${SITE_URL}/zh` : SITE_URL;
   const website = {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: `${SITE_NAME.en} — ${SITE_NAME.zh}`,
-    description: SITE_DESCRIPTION.en,
-    inLanguage: ["en", "zh-Hans"],
+    description: SITE_DESCRIPTION[lang],
+    inLanguage: lang === "zh" ? ["zh-Hans", "en"] : ["en", "zh-Hans"],
+    publisher: { "@id": `${SITE_URL}/#org` },
+  };
+
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: HOME_TITLE[lang],
+    description: SITE_DESCRIPTION[lang],
+    inLanguage: langTag(lang),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#book` },
     publisher: { "@id": `${SITE_URL}/#org` },
   };
 
   const author = personNode();
 
   const book = {
-    ...bookNode("en"),
+    ...bookNode(lang),
     keywords: [...FLAGSHIP_KEYWORDS.en, ...FLAGSHIP_KEYWORDS.zh].join(", "),
     about: keywordThings([...FLAGSHIP_KEYWORDS.en, ...FLAGSHIP_KEYWORDS.zh]),
     numberOfPages: ALL_CHAPTERS.filter((c) => /^\d+$/.test(c.num)).length,
     hasPart: ALL_CHAPTERS.filter((c) => /^\d+$/.test(c.num)).map((c) => ({
       "@type": "Chapter",
       position: parseInt(c.num, 10),
-      name: getChapterMeta(c.num, "en")!.title,
-      url: `${SITE_URL}${chapterHref("en", c.num)}`,
+      name: getChapterMeta(c.num, lang)!.title,
+      url: `${SITE_URL}${chapterHref(lang, c.num)}`,
     })),
     workExample: [
       { "@type": "Book", inLanguage: "en", name: BOOK_TITLE.en, url: `${SITE_URL}/en/01-digital-assets` },
@@ -187,5 +249,5 @@ export function homeJsonLd() {
     ],
   };
 
-  return { "@context": "https://schema.org", "@graph": [website, orgNode(), author, book] };
+  return { "@context": "https://schema.org", "@graph": [website, webpage, orgNode(), author, book] };
 }

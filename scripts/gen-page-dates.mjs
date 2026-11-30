@@ -13,7 +13,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ROUTES = {
-  "/": ["src/app/page.tsx"],
+  "/": ["src/app/page.tsx", "src/app/zh/page.tsx", "src/components/HomeView.tsx"],
   "/contents": ["src/app/contents/page.tsx", "src/app/zh/contents/page.tsx", "src/components/ContentsView.tsx", "src/lib/toc.ts", "src/lib/hub-pages.ts"],
   "/paths": ["src/app/paths/page.tsx", "src/app/zh/paths/page.tsx", "src/components/PathsView.tsx", "src/lib/hub-pages.ts"],
   "/labs": ["src/app/labs/page.tsx", "src/app/zh/labs/page.tsx", "src/components/labs/LabsView.tsx", "src/lib/labs.ts", "src/lib/hub-pages.ts"],

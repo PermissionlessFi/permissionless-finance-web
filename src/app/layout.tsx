@@ -55,9 +55,8 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    // Homepage is one bilingual URL (client-side EN/Chinese toggle; server HTML is
-    // EN), so only en + x-default are declared — there is no separate zh URL.
-    languages: { en: "/", "x-default": "/" },
+    // The English homepage is "/"; the crawlable Chinese homepage is "/zh".
+    languages: { "zh-Hans": "/zh", en: "/", "x-default": "/" },
     types: { "application/rss+xml": "/feed.xml" },
   },
   openGraph: {

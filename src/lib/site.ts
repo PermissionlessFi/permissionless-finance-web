@@ -79,4 +79,12 @@ export const SITE_DESCRIPTION: Record<Lang, string> = {
 export const SITE_META_DESCRIPTION_EN =
   "Free open-access book on perpetual futures market microstructure: 33 chapters on funding rates, liquidation, margin, liquidity and volatility. CC BY 4.0.";
 
+export const SITE_META_DESCRIPTION_ZH =
+  "免费开放获取的永续合约市场微观结构著作：三十三章系统论述资金费率、清算、保证金、流动性与波动率。CC BY 4.0 许可。";
+
+export const SITE_META_DESCRIPTION: Record<Lang, string> = {
+  en: SITE_META_DESCRIPTION_EN,
+  zh: SITE_META_DESCRIPTION_ZH,
+};
+
 export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
