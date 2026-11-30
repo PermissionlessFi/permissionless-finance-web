@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   // The proxy owns trailing-slash redirects so `?lang=` and a slash collapse
   // into one 308. Without this, Next 308s the slash first and keeps `lang`.
   skipTrailingSlashRedirect: true,
+  experimental: {
+    // English and Chinese are separate root layouts (static html lang).
+    // Unmatched URLs have no single layout, so the global 404 is its own document.
+    globalNotFound: true,
+  },
   serverExternalPackages: ["pptxgenjs"],
   images: {
     unoptimized: true,
