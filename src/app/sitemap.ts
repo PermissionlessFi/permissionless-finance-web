@@ -56,7 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const changelogModified = CHANGELOG.length ? new Date(CHANGELOG[0].date) : newest;
 
   return [
-    { url: SITE_URL, lastModified: later(pd("/"), newest), changeFrequency: "weekly", priority: 1 },
+    { url: SITE_URL, lastModified: later(pd("/"), newest), changeFrequency: "weekly", priority: 1, alternates: { languages: { "zh-Hans": `${SITE_URL}/zh`, en: SITE_URL } } },
+    { url: `${SITE_URL}/zh`, lastModified: later(pd("/"), newest), changeFrequency: "weekly", priority: 1, alternates: { languages: { "zh-Hans": `${SITE_URL}/zh`, en: SITE_URL } } },
     { url: `${SITE_URL}/contents`, lastModified: later(pd("/contents"), newest), changeFrequency: "monthly", priority: 0.7, alternates: { languages: { "zh-Hans": `${SITE_URL}/zh/contents`, en: `${SITE_URL}/contents` } } },
     { url: `${SITE_URL}/zh/contents`, lastModified: later(pd("/contents"), newest), changeFrequency: "monthly", priority: 0.7, alternates: { languages: { "zh-Hans": `${SITE_URL}/zh/contents`, en: `${SITE_URL}/contents` } } },
     { url: `${SITE_URL}/paths`, lastModified: pd("/paths"), changeFrequency: "monthly", priority: 0.7, alternates: { languages: { "zh-Hans": `${SITE_URL}/zh/paths`, en: `${SITE_URL}/paths` } } },

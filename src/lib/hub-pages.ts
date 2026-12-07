@@ -175,7 +175,7 @@ export function faqJsonLd(lang: Lang) {
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: SITE_NAME[lang], item: SITE_URL },
+            { "@type": "ListItem", position: 1, name: SITE_NAME[lang], item: lang === "zh" ? `${SITE_URL}/zh` : SITE_URL },
             { "@type": "ListItem", position: 2, name: lang === "zh" ? "常见问题" : "FAQ", item: pageUrl },
           ],
         },
