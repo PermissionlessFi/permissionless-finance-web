@@ -51,8 +51,8 @@ export const rootMetadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    // Homepage is one bilingual URL (client-side EN/Chinese toggle; server HTML is
-    // EN), so only en + x-default are declared — there is no separate zh URL.
+    // Default alternates for routes that do not set their own. The English
+    // and Chinese homepages override this via homeMetadata (en + zh-Hans + x-default).
     languages: { en: "/", "x-default": "/" },
     types: { "application/rss+xml": "/feed.xml" },
   },

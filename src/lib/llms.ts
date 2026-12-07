@@ -114,6 +114,7 @@ export function buildLlmsTxt(): string {
   L.push("");
 
   L.push("## Learning resources");
+  L.push(`- [Homepage](${SITE_URL}/) · [中文首页](${SITE_URL}/zh): bilingual landing page for the open-access book`);
   L.push(`- [Glossary](${SITE_URL}/glossary) · [术语表](${SITE_URL}/zh/glossary): bilingual definitions of the core terms of perpetual-futures market microstructure`);
   L.push(`- [Perpetual futures FAQ](${SITE_URL}/faq) · [永续合约常见问题](${SITE_URL}/zh/faq): beginner answers on funding rate, mark price vs index price, liquidation and liquidation cascades, insurance funds and ADL, stock perps, each linked to its source chapter`);
   L.push(`- [Contents](${SITE_URL}/contents) · [目录](${SITE_URL}/zh/contents): the full table of contents, 33 chapters across ten parts`);

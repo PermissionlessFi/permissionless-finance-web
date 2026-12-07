@@ -81,11 +81,12 @@ function chapterOf(path: string): { lang: Lang; num: string } | null {
 
 /**
  * Clean path for `target` on a page that has a path locale, or null when this
- * pathname has only one public URL (homepage, support, community, problems,
+ * pathname has only one public URL (support, community, problems,
  * changelog, a lab simulator, and anything else without an /en or /zh twin).
  */
 export function alternateLangHref(pathname: string, target: Lang): string | null {
   const path = normalizePath(pathname);
+  if (path === "/" || path === "/zh") return target === "zh" ? "/zh" : "/";
   const hub = hubOf(path);
   if (hub) return target === "zh" ? `/zh/${hub}` : `/${hub}`;
   const chapter = chapterOf(path);
@@ -120,6 +121,9 @@ export function langParamRedirect(pathname: string, search: string): string | nu
     if (hub) {
       if (locale === "zh") destPath = `/zh/${hub}`;
       else if (locale === "en") destPath = `/${hub}`;
+    } else if (path === "/" || path === "/zh") {
+      if (locale === "zh") destPath = "/zh";
+      else if (locale === "en") destPath = "/";
     } else {
       const chapter = chapterOf(path);
       if (chapter) destPath = chapterHref(locale ?? chapter.lang, chapter.num);
